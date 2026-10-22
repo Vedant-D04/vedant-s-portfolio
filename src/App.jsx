@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import './App.css';
+import WritingSection from './WritingSection';
 
 const FadeIn = ({ children, delay = 0 }) => (
     <motion.div
@@ -36,6 +37,7 @@ function App() {
                         <a href="#experience" onClick={() => setMenuOpen(false)}>Work</a>
                         <a href="#projects" onClick={() => setMenuOpen(false)}>Projects</a>
                         <a href="#publications" onClick={() => setMenuOpen(false)}>Research</a>
+                        <a href="#writing" onClick={() => setMenuOpen(false)}>Writing</a>
                         <a href="#certifications" onClick={() => setMenuOpen(false)}>Awards</a>
                     </div>
                 </div>
@@ -364,6 +366,8 @@ function App() {
                     </FadeIn>
                 </div>
             </section>
+
+            <WritingSection />
 
             {/* Certifications and Awards */}
             <section className="section" id="certifications">
