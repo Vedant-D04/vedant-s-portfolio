@@ -6,7 +6,7 @@
     padding: clamp(1.25rem, 4vw, 3rem);
     border: 1px solid var(--border);
     border-radius: 24px;
-    background: radial-gradient(ellipse at top right, var(--accent-subtle), transparent 60%), var(--bg-light-gray);
+    background: var(--bg-light-gray);
 }
 
 .writing-intro {
@@ -88,8 +88,9 @@
 }
 
 .writing-filters button[aria-pressed='true'] {
-    background: var(--text-darkest);
-    color: var(--bg-white);
+    background: var(--accent-subtle);
+    border-color: var(--accent-light);
+    color: var(--accent);
 }
 
 .writing-count,
@@ -120,7 +121,7 @@
     border: 1px solid var(--border);
     border-radius: 14px;
     background: var(--bg-white);
-    box-shadow: 0 8px 24px -12px rgb(17 24 39 / 18%);
+    box-shadow: var(--shadow-sm);
     color: var(--text-dark);
     text-decoration: none;
     overflow-wrap: anywhere;
@@ -151,11 +152,7 @@
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: var(--text-darkest);
-}
-
-.writing-platform-substack::before {
-    background: #c85013;
+    background: var(--accent);
 }
 
 .writing-topic {
@@ -195,7 +192,7 @@
 .writing-card:hover,
 .writing-card:focus-visible {
     border-color: var(--accent-light);
-    box-shadow: 0 16px 32px -12px rgb(37 99 235 / 20%);
+    box-shadow: var(--shadow-md);
     transform: translateY(-4px);
 }
 
