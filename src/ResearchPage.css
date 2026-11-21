@@ -1,0 +1,99 @@
+.research-page {
+    flex: 1;
+}
+
+.research-current {
+    padding-top: clamp(2.5rem, 6vw, 5rem);
+    padding-bottom: clamp(3rem, 7vw, 5rem);
+}
+
+.research-header {
+    margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.research-header h1 {
+    font-size: clamp(3rem, 7vw, 5rem);
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+    margin-bottom: 0.75rem;
+}
+
+.research-header h2 {
+    color: var(--text-gray);
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+.research-clouds {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1rem, 2.5vw, 2rem);
+}
+
+.research-cloud {
+    --cloud-fill: #eef5ff;
+    --cloud-edge: #e5effc;
+    position: relative;
+    isolation: isolate;
+    padding: 2.25rem clamp(1.25rem, 2.6vw, 2rem);
+}
+
+.research-cloud:nth-child(2) {
+    --cloud-fill: #edf6f3;
+    --cloud-edge: #e5f1ed;
+}
+
+.research-cloud:nth-child(3) {
+    --cloud-fill: #f2f1fb;
+    --cloud-edge: #ece9f8;
+}
+
+.research-cloud::before,
+.research-cloud::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    background: var(--cloud-fill);
+}
+
+.research-cloud::before {
+    inset: 0;
+    border-radius: 3.75rem 4.5rem 3.25rem 3.5rem;
+    box-shadow: 0 1.1rem 2.4rem -1.25rem var(--cloud-edge);
+}
+
+.research-cloud::after {
+    inset: -1.3rem 9% auto 9%;
+    height: 4rem;
+    background: radial-gradient(ellipse at 29% 100%, var(--cloud-fill) 68%, transparent 69%) left / 56% 100% no-repeat,
+                radial-gradient(ellipse at 61% 100%, var(--cloud-fill) 69%, transparent 70%) right / 62% 85% no-repeat;
+}
+
+.research-cloud h3 {
+    font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+    line-height: 1.25;
+    margin-bottom: 0.85rem;
+}
+
+.research-cloud p {
+    line-height: 1.65;
+}
+
+.research-previous {
+    border-top: 1px solid var(--border);
+    padding-top: clamp(2.5rem, 6vw, 4.5rem);
+    scroll-margin-top: 70px;
+}
+
+@media (max-width: 900px) {
+    .research-clouds {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2.75rem;
+        max-width: 42rem;
+    }
+
+    .research-cloud {
+        padding: 1.75rem 1.5rem;
+    }
+}

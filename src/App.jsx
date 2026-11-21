@@ -1,20 +1,30 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion as Motion } from 'framer-motion';
 import './App.css';
 import WritingSection from './WritingSection';
+import ResearchPage from './ResearchPage';
 
 const FadeIn = ({ children, delay = 0 }) => (
-    <motion.div
+    <Motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-50px" }}
         transition={{ duration: 0.6, delay, ease: "easeOut" }}
     >
         {children}
-    </motion.div>
+    </Motion.div>
 );
 
-function App() {
+const homeLinks = [
+    ['#education', 'Background'],
+    ['#experience', 'Work'],
+    ['#projects', 'Projects'],
+    ['/research/', 'Research'],
+    ['#writing', 'Writing'],
+    ['#certifications', 'Awards'],
+];
+
+function App({ isResearchPage = false }) {
     const [menuOpen, setMenuOpen] = useState(false);
 
     return (
@@ -22,27 +32,53 @@ function App() {
             {/* Navigation Bar */}
             <nav className="navbar">
                 <div className="nav-container">
-                    <a href="#hero" className="nav-logo">Vedant Desai</a>
+                    <a href={isResearchPage ? "/" : "#hero"} className="nav-logo">Vedant Desai</a>
                     <button
                         className={`hamburger ${menuOpen ? 'open' : ''}`}
                         onClick={() => setMenuOpen(!menuOpen)}
                         aria-label="Toggle menu"
+                        aria-expanded={menuOpen}
+                        aria-controls="site-navigation"
                     >
                         <span></span>
                         <span></span>
                         <span></span>
                     </button>
-                    <div className={`nav-links ${menuOpen ? 'show' : ''}`}>
-                        <a href="#education" onClick={() => setMenuOpen(false)}>Background</a>
-                        <a href="#experience" onClick={() => setMenuOpen(false)}>Work</a>
-                        <a href="#projects" onClick={() => setMenuOpen(false)}>Projects</a>
-                        <a href="#publications" onClick={() => setMenuOpen(false)}>Research</a>
-                        <a href="#writing" onClick={() => setMenuOpen(false)}>Writing</a>
-                        <a href="#certifications" onClick={() => setMenuOpen(false)}>Awards</a>
+                    <div className={`nav-links ${menuOpen ? 'show' : ''}`} id="site-navigation">
+                        {homeLinks.map(([href, label]) => (
+                            <a
+                                key={href}
+                                href={isResearchPage && href.startsWith('#') ? `/${href}` : href}
+                                aria-current={isResearchPage && href === '/research/' ? 'page' : undefined}
+                                onClick={() => setMenuOpen(false)}
+                            >
+                                {label}
+                            </a>
+                        ))}
                     </div>
                 </div>
             </nav>
 
+            {isResearchPage ? <ResearchPage /> : <PortfolioHome />}
+
+            <footer className="site-footer">
+                <div className="footer-content">
+                    <h4 className="footer-heading">Contact Me</h4>
+                    <div className="footer-links">
+                        <a href="https://www.instagram.com/vedant.a.desai/" target="_blank" rel="noopener noreferrer">Instagram</a>
+                        <a href="https://www.linkedin.com/in/desaivedant" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                        <a href="mailto:vad6929@nyu.edu">vad6929@nyu.edu</a>
+                        <a href="tel:+13323215594">+1 332 321 5594</a>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    );
+}
+
+function PortfolioHome() {
+    return (
+        <main>
             {/* Hero Section */}
             <section className="section hero-section" id="hero">
                 <div className="hero-container">
@@ -87,6 +123,8 @@ function App() {
                                 <a href="https://scholar.google.com/citations?user=MDzXM3AAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" className="social-btn">
                                     Google Scholar
                                 </a>
+                                <span aria-hidden="true">·</span>
+                                <a href="/research/" className="social-btn">Current Research</a>
                             </div>
                         </FadeIn>
                     </div>
@@ -218,13 +256,27 @@ function App() {
                 </FadeIn>
                 <div className="grid-container">
                     <FadeIn delay={0.1}>
-                        <div className="card project-card">
-                            <h3>Neuromorphic World Models <span className="status-badge ongoing">Ongoing</span></h3>
+                        <article className="card project-card">
+                            <h3>Spot It, Sort It</h3>
+                            <p className="project-subtitle">Intel × Viam Edge of Intelligence Hackathon · November 2026</p>
                             <ul>
-                                <li>Exploring the creation of V-JEPA–inspired predictive world models built on neuromorphic (event-camera) data.</li>
-                                <li>Currently paused due to relocation to NYC; planned to resume once graduate studies begin at NYU and necessary compute resources are available.</li>
+                                <li>Built a robotic inspection station that detects defects in fasteners and sorts them.</li>
+                                <li>Automated data collection by having the arm rotate each fastener through multiple poses and capture labeled views with a wrist camera and an external webcam.</li>
+                                <li>Ran a two-stage inspection pipeline with OpenVINO. The wrist camera flagged defects first, and the external webcam rechecked passing parts.</li>
                             </ul>
-                        </div>
+                            <a className="project-link" href="https://github.com/apranav22/viamhacks" target="_blank" rel="noopener noreferrer">View Spot It, Sort It on GitHub</a>
+                        </article>
+                    </FadeIn>
+                    <FadeIn delay={0.1}>
+                        <article className="card project-card">
+                            <h3>NKI-Phys</h3>
+                            <p className="project-subtitle">AWS Trainium Hack the Chip · October 2026</p>
+                            <ul>
+                                <li>Built and validated physics simulation kernels for integration, spring forces, and ground contact on AWS Trainium using the Neuron Kernel Interface.</li>
+                                <li>Fused a 32-step rollout into one kernel. On Trainium, the fused rollout completed in 1.96 s host-to-host versus 102 s for the unfused baseline, largely by reducing kernel launches.</li>
+                                <li>Tested a Qwen3-8B kernel-generation loop with physics checks and SciPy reference validation.</li>
+                            </ul>
+                        </article>
                     </FadeIn>
                     <FadeIn delay={0.15}>
                         <div className="card project-card">
@@ -276,43 +328,6 @@ function App() {
                             <ul>
                                 <li>Used ModDiff AI-assisted 3D asset generation workflows to create realistic assets for Unity worlds.</li>
                             </ul>
-                        </div>
-                    </FadeIn>
-                </div>
-            </section>
-
-            {/* Publications and Research Section */}
-            <section className="section" id="publications">
-                <FadeIn>
-                    <h2 className="section-title">Publications and Research</h2>
-                </FadeIn>
-                <div className="publications-list">
-                    <FadeIn delay={0.05}>
-                        <div className="pub-item">
-                            <h3 className="pub-title">Comparing 2D Gaussian Splatting and Photogrammetric Meshes for Interactive 3D Reconstruction <span className="status-badge ongoing">Ongoing</span></h3>
-                            <div className="pub-meta">Ongoing Research</div>
-                            <p className="pub-desc">Comparing meshes derived from 2DGS with conventional photogrammetric meshes across three first-hand image datasets. Provides evidence that glossy dark surfaces produce depth-biased holing artifacts in 2DGS, and demonstrates that geometry-aware capture is needed to reduce occlusion-driven meshing artifacts. Results show photogrammetry produces more metrically accurate and structurally reliable meshes.</p>
-                        </div>
-                    </FadeIn>
-                    <FadeIn delay={0.1}>
-                        <div className="pub-item">
-                            <h3 className="pub-title">Efficient Facial Emotion Recognition Using Residual Squeeze-and-Excitation and Enhanced Inception Networks (2026)</h3>
-                            <div className="pub-meta">IEEE-associated 9th International Conference on Computational Intelligence in Data Science (ICCIDS)</div>
-                            <p className="pub-desc">Proposed a parameter-efficient CNN achieving 93.31% accuracy on the FER2013 dataset.</p>
-                        </div>
-                    </FadeIn>
-                    <FadeIn delay={0.2}>
-                        <div className="pub-item">
-                            <h3 className="pub-title">Voice-Signal based Prediction of Parkinson's Disease with Machine Learning Models (2025)</h3>
-                            <div className="pub-meta">Co-authored Research Paper</div>
-                            <p className="pub-desc">Applied Random Forest, SVM, KNN, XGBoost, Decision Tree, and Naive Bayes with SMOTE-based hyperparameter optimization, achieving 96.6% accuracy on UCI ML Repository voice recordings from 31 individuals.</p>
-                        </div>
-                    </FadeIn>
-                    <FadeIn delay={0.3}>
-                        <div className="pub-item">
-                            <h3 className="pub-title">Enhancing XAI Accessibility (2025)</h3>
-                            <div className="pub-meta">CRC Press Publications (Book Chapter)</div>
-                            <p className="pub-desc">Co-authored a book chapter showcasing a Streamlit-based tool using Captum to demonstrate deep learning explainability via Integrated Gradients, Occlusion, Grad-CAM, LIME, and SHAP.</p>
                         </div>
                     </FadeIn>
                 </div>
@@ -391,19 +406,7 @@ function App() {
                     </FadeIn>
                 </div>
             </section>
-
-            <footer className="site-footer">
-                <div className="footer-content">
-                    <h4 className="footer-heading">Contact Me</h4>
-                    <div className="footer-links">
-                        <a href="https://www.instagram.com/vedant.a.desai/" target="_blank" rel="noopener noreferrer">Instagram</a>
-                        <a href="https://www.linkedin.com/in/desaivedant" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                        <a href="mailto:vad6929@nyu.edu">vad6929@nyu.edu</a>
-                        <a href="tel:+13323215594">+1 332 321 5594</a>
-                    </div>
-                </div>
-            </footer>
-        </div>
+        </main>
     );
 }
 

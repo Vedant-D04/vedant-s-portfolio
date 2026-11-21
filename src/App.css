@@ -52,7 +52,8 @@
     transition: color 0.2s ease;
 }
 
-.nav-links a:hover {
+.nav-links a:hover,
+.nav-links a[aria-current='page'] {
     color: var(--accent);
 }
 
@@ -174,6 +175,7 @@
 
 .hero-socials {
     display: flex;
+    flex-wrap: wrap;
     gap: 1.5rem;
 }
 
@@ -332,6 +334,13 @@
     font-size: 0.9rem;
     margin-bottom: 1rem;
     display: block;
+}
+
+.project-link {
+    display: inline-block;
+    margin-top: 0.75rem;
+    color: var(--accent);
+    text-underline-offset: 3px;
 }
 
 .project-card ul {
@@ -605,6 +614,7 @@
         position: fixed;
         top: 0;
         right: -100%;
+        visibility: hidden;
         width: 70%;
         height: 100vh;
         background: var(--bg-white);
@@ -618,6 +628,7 @@
 
     .nav-links.show {
         right: 0;
+        visibility: visible;
     }
 
     .nav-links a {
