@@ -243,6 +243,7 @@ function PortfolioHome() {
                                     <li>Developed a QRNG-based password manager prototype using IBM Qiskit for quantum entropy generation to study applicability in cybersecurity.</li>
                                     <li>Conducted exploratory studies applying IBM Qiskit-based QRNG to replace classical pseudo-random noise in Stable Diffusion, evaluating impact on image quality, sample diversity, and susceptibility to mode collapse.</li>
                                 </ul>
+                                <a className="project-link" href="https://github.com/Vedant-D04/Quantum-Password-Generator" target="_blank" rel="noopener noreferrer">View QRNG password generator on GitHub</a>
                             </div>
                         </div>
                     </FadeIn>
@@ -276,6 +277,7 @@ function PortfolioHome() {
                                 <li>Fused a 32-step rollout into one kernel. On Trainium, the fused rollout completed in 1.96 s host-to-host versus 102 s for the unfused baseline, largely by reducing kernel launches.</li>
                                 <li>Tested a Qwen3-8B kernel-generation loop with physics checks and SciPy reference validation.</li>
                             </ul>
+                            <a className="project-link" href="https://github.com/Vedant-D04/trainium-agent-labs/tree/team-ultratech-nki-phys/projects/03-ultratech-nki-phys" target="_blank" rel="noopener noreferrer">View NKI-Phys submission on GitHub</a>
                         </article>
                     </FadeIn>
                     <FadeIn delay={0.15}>
@@ -295,6 +297,7 @@ function PortfolioHome() {
                                 <li>Built an AI assistant for film scene analysis using YOLOv5, MediaPipe, and a custom PyTorch CNN for facial emotion recognition.</li>
                                 <li>Leveraged OpenCV, RAG, and AudioGen to generate context-aware color palettes and sound effects from video scenes.</li>
                             </ul>
+                            <a className="project-link" href="https://github.com/Vedant-D04/CineMind" target="_blank" rel="noopener noreferrer">View CineMind on GitHub</a>
                         </div>
                     </FadeIn>
                     <FadeIn delay={0.35}>
@@ -303,6 +306,7 @@ function PortfolioHome() {
                             <ul>
                                 <li>Built a pipeline using the Meta Graph API, Azure Computer Vision, and Azure OpenAI to analyze Instagram content and generate actionable recommendations for improving engagement and reach.</li>
                             </ul>
+                            <a className="project-link" href="https://github.com/Vedant-D04/MaxFluence" target="_blank" rel="noopener noreferrer">View MaxFluence on GitHub</a>
                         </div>
                     </FadeIn>
                     <FadeIn delay={0.45}>

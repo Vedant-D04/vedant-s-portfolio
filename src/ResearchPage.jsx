@@ -53,6 +53,7 @@ export default function ResearchPage() {
                         <h3 className="pub-title">Efficient Facial Emotion Recognition Using Residual Squeeze-and-Excitation and Enhanced Inception Networks (2026)</h3>
                         <div className="pub-meta">IEEE-associated 9th International Conference on Computational Intelligence in Data Science (ICCIDS)</div>
                         <p className="pub-desc">Proposed a parameter-efficient CNN achieving 93.31% accuracy on the FER2013 dataset.</p>
+                        <a className="project-link" href="https://github.com/Vedant-D04/Efficient-Facial-Emotion-Recognition" target="_blank" rel="noopener noreferrer">View facial emotion recognition code on GitHub</a>
                     </article>
                     <article className="pub-item">
                         <h3 className="pub-title">Voice-Signal based Prediction of Parkinson's Disease with Machine Learning Models (2025)</h3>
@@ -63,6 +64,7 @@ export default function ResearchPage() {
                         <h3 className="pub-title">Enhancing XAI Accessibility (2025)</h3>
                         <div className="pub-meta">CRC Press Publications (Book Chapter)</div>
                         <p className="pub-desc">Co-authored a book chapter showcasing a Streamlit-based tool using Captum to demonstrate deep learning explainability via Integrated Gradients, Occlusion, Grad-CAM, LIME, and SHAP.</p>
+                        <a className="project-link" href="https://github.com/Vedant-D04/UI-for-Captum-features" target="_blank" rel="noopener noreferrer">View the Captum tool on GitHub</a>
                     </article>
                 </div>
             </section>
