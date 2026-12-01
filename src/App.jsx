@@ -109,8 +109,7 @@ function PortfolioHome() {
                         
                         <FadeIn delay={0.3}>
                             <p className="hero-bio">
-                                First-year Master's student in Computer Science at <span className="accent">NYU Courant</span>. 
-                                Graduate of NMIMS University in Computer Science and Business Systems with a strong research foundation in <span className="accent">deep learning</span>, <span className="accent">computer vision</span>, and <span className="accent">NLP</span>, backed by IEEE-published and CRC Press-published work. Experienced in designing and fine-tuning neural network architectures, building production-level AI systems, and translating research methods into applied ML solutions. Seeking a Research Scientist or AI Research role at a Big Tech organization where rigorous methodology and novel system design are valued.
+                                I’m a master’s student in computer science at <span className="accent">NYU Courant</span>, focused on <span className="accent">robot learning</span> and <span className="accent">efficient AI</span>. I study how robots can transfer learned skills across different body designs and how to make vision-language-action models and LLM code generation more efficient.
                             </p>
                         </FadeIn>
 
