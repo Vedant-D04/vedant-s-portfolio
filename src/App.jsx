@@ -109,7 +109,7 @@ function PortfolioHome() {
                         
                         <FadeIn delay={0.3}>
                             <p className="hero-bio">
-                                I’m a master’s student in computer science at <span className="accent">NYU Courant</span>, focused on <span className="accent">robot learning</span> and <span className="accent">efficient AI</span>. I study how robots can transfer learned skills across different body designs and how to make vision-language-action models and LLM code generation more efficient.
+                                M.S. Computer Science student at <span className="accent">NYU Courant</span> focused on <span className="accent">embodied AI and robot learning</span>, with hands-on experience in robotic perception, manipulation, 3D reconstruction, and efficient deep learning.
                             </p>
                         </FadeIn>
 
