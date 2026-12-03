@@ -75,7 +75,7 @@ export default function WritingSection() {
                     <div>
                         <p className="writing-eyebrow">On Substack & Medium</p>
                         <h3>Ideas beyond the code.</h3>
-                        <p className="writing-description">Exploring AI, the mathematics behind it, and lessons from building along the way.</p>
+                        <p className="writing-description">Exploring machine learning, embodied intelligence, mathematics, creativity, and the questions of understanding and safety that emerge as AI systems become more capable.</p>
                     </div>
                     <div className="writing-profiles" aria-label="Writing profiles">
                         {Object.entries(profiles).map(([name, url]) => (

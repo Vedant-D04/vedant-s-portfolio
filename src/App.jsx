@@ -109,7 +109,7 @@ function PortfolioHome() {
                         
                         <FadeIn delay={0.3}>
                             <p className="hero-bio">
-                                M.S. Computer Science student at <span className="accent">NYU Courant</span> focused on <span className="accent">embodied AI and robot learning</span>, with hands-on experience in robotic perception, manipulation, 3D reconstruction, and efficient deep learning.
+                                I'm an M.S. Computer Science student at <span className="accent">NYU Courant</span> focused on <span className="accent">embodied AI</span>, <span className="accent">robot learning</span>, and increasingly, <span className="accent">AI safety</span>. My work spans robotic perception, manipulation, representation learning, and efficient deep learning. I'm particularly interested in how intelligent systems learn representations of the physical world, how those representations generalize, and how <span className="accent">interpretability</span> can help us understand their limitations and potential failure modes.
                             </p>
                         </FadeIn>
 
